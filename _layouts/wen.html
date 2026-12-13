@@ -4,44 +4,60 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Wen Cao · Computational Imaging · HKU</title>
 <style>
-*{box-sizing:border-box}body{margin:auto;width:min(100% - 44px,980px);background:#fbfaf6;color:#192f32;font:16px/1.6 system-ui,sans-serif}
-a{color:#00695f;text-decoration:none}a:hover{text-decoration:underline;text-underline-offset:4px}
-header,nav,.links,.bar,footer{display:flex;align-items:center;gap:22px;flex-wrap:wrap}header,footer,.bar{justify-content:space-between}
-header{padding:21px 0;border-bottom:1px solid #ced9d3;font-size:14px}
-.logo{display:flex;gap:12px;align-items:center;font:bold 21px Georgia;color:inherit}
-.logo i{width:34px;height:34px;border-radius:50%;background:repeating-radial-gradient(circle at 32% 65%,#06736a 0 1.4px,transparent 2px 4px)}
-main{display:grid;grid-template-columns:1fr 30%;align-items:center;gap:7%;padding:62px 0}
-img{width:100%;border-radius:50% 50% 5px 5px;display:block}
-figure{margin:0;position:relative}figure:before{content:'';position:absolute;inset:-12px -12px 12px 12px;border:1px solid #86a69a;border-radius:50% 50% 5px 5px;z-index:-1}
-small,.year{color:#00695f;font:600 12px monospace;letter-spacing:1.6px}
-h1,h2{font:normal 76px/1.08 Georgia;margin:12px 0 20px;letter-spacing:-.045em}h2{font-size:42px;margin:0}
-p{margin:10px 0}.links{margin-top:23px;font-size:14px;font-weight:600}
-.cv,button[aria-pressed=true]{background:#075f57;color:white}.cv{padding:9px 17px;border-radius:5px}
-.bar{border-top:1px solid;padding:28px 0 23px}
-button{cursor:pointer;border:0;color:#315557;background:transparent;border-radius:25px;padding:8px 14px;font:500 14px system-ui}
-article{display:grid;grid-template-columns:10% 1fr auto;gap:14px;padding:24px 0;border-top:1px solid #ced9d3;color:#506364;font-size:14px}
-[hidden]{display:none}.year{font-size:15px;padding-top:5px}
-h3{font:600 19px/1.35 system-ui;letter-spacing:-.02em;margin:0 0 7px}h3 a,strong{color:#192f32}article p{margin:4px 0}em{color:#32615a}
-footer{padding:24px 0;border-top:1px solid;font-size:14px}
-@media(max-width:720px){main{display:block;padding:36px 0}figure{float:right;width:26%;margin:12px 6px 12px 15px}figure:before{inset:-6px -6px 6px 6px}h1{font-size:50px}small{letter-spacing:.6px;font-size:10px}h2{font-size:34px}article{grid-template-columns:1fr auto;gap:8px}article div{grid-area:2/1/3/3}nav,.links,header{gap:14px}.links{font-size:13px}.cv{padding:8px 12px}nav{font-size:13px}.logo{font-size:18px}.bar{gap:15px}}
-@media(min-width:721px){figure{grid-column:2;grid-row:1}}
+*{box-sizing:border-box}body{margin:auto;width:min(100% - 44px,948px);background:white;color:#242628;font:16px/1.55 Arial,Helvetica,sans-serif;padding:46px 0}
+a,button{color:#0865b2;text-decoration:none}a:hover,button:hover{text-decoration:underline}
+main{display:grid;grid-template-columns:195px 1fr;gap:34px;align-items:center}
+main img{width:100%;border-radius:5px}
+h1{font-size:34px;line-height:1.15;margin:0 0 12px}p{margin:8px 0}nav{display:flex;gap:13px;align-items:center;margin-top:13px;color:#bbb}
+.bar{display:flex;align-items:baseline;justify-content:space-between;border-bottom:1px solid #ccc;padding-bottom:6px;margin-top:35px}
+h2{font-size:24px;margin:0}button{padding:2px 0;background:none;border:0;font:15px Arial;cursor:pointer;margin-left:15px}
+button[aria-pressed=true]{color:#222;font-weight:bold}
+article{display:grid;grid-template-columns:195px 1fr;gap:22px;border-bottom:1px solid #e2e2e2;padding:22px 0;align-items:start}
+article img{display:block;width:100%;aspect-ratio:1.6;border-radius:6px;border:1px solid #ddd;object-fit:contain}
+h3{margin:0;font-size:19px;line-height:1.34}h3 a{color:#222}article p{color:#414750;line-height:1.42}
+em{display:block;color:#202834;font-weight:bold;margin:7px 0 10px}
+aside{font-size:13px;color:#62666b;margin:16px 0}aside a{float:right}
+[hidden]{display:none}
+@media(max-width:720px){body{padding:24px 0;width:calc(100% - 36px);font-size:15px}main{display:block}main img{float:right;width:27%;margin:0 0 10px 16px}h1{font-size:28px}article{grid-template-columns:30% 1fr;gap:14px}h3{font-size:17px}button{font-size:14px;margin-left:10px}h2{font-size:21px}.bar{flex-wrap:wrap;gap:6px}nav{gap:10px}}
+@media(max-width:520px){article{display:block;padding:19px 0}article img{width:100%;max-width:265px;margin:0 auto 16px}aside a{float:none;display:block;margin-top:10px}}
+
+article img{aspect-ratio:auto;border-radius:5px;max-width:100%;margin:0}
+article{align-items:start}
+@media(min-width:721px){article{grid-template-columns:224px 1fr;gap:24px}}
+.zoom{display:block;margin:0;padding:0;cursor:zoom-in;width:100%;position:relative}
+.zoom:hover img,.zoom:focus-visible img{border-color:#0865b2}
+@media(max-width:520px){.zoom{width:100%;max-width:310px;margin:0 auto 16px}article img{max-width:100%}}
+dialog{width:fit-content;padding:12px;max-width:96vw;max-height:94vh;border:0;border-radius:6px}
+dialog::backdrop{background:rgba(0,0,0,.72)}
+dialog header{display:flex;gap:12px;justify-content:space-between;align-items:center;font-size:15px;margin-bottom:10px}
+dialog button{padding:5px;margin:0;flex-shrink:0}
+dialog img{display:block;max-width:min(90vw, 96vw - 24px);max-height:75vh;object-fit:contain}
+dialog a{font-size:14px}
 </style></head><body id="top">
-<header><a class="logo" href="#top"><i></i>Wen Cao</a><nav><a href="#papers">Publications</a><a href="/assets/Wen-Cao-CV-Classic.pdf" target="_blank" rel="noopener">CV ↗</a></nav></header>
-<main><figure><img src="/images/portrait.jpg" alt="Wen Cao"></figure>
-<div><small>COMPUTATIONAL IMAGING</small><h1>Wen Cao</h1>
-<p>I'm a second-year Phd student from Department of Electrical and Electronic Engineering, The University of Hong Kong. I am fortunate to be advise by <a href="http://eee.hku.hk/~evanpeng/">Prof.Evan Peng</a>. Previously, I received my Master's degree in Optical Engineering from Zhejiang University, fortunate to be advised by <a href="https://person.zju.edu.cn/cfkuang">Prof.Cuifang Kuang</a>. Previously, I received my Bachelor's degree in Opto-Electronics Information Science and Engineering from Zhejiang University.</p><p>My research interests include computational imaging. Specifically I am working on phase retrieval and inverse algorithms.
+<main><img src="/images/portrait.jpg" alt="Wen Cao"><div><h1>Wen Cao</h1><p>I'm a second-year Phd student from Department of Electrical and Electronic Engineering, The University of Hong Kong. I am fortunate to be advise by <a href="http://eee.hku.hk/~evanpeng/">Prof.Evan Peng</a>. Previously, I received my Master's degree in Optical Engineering from Zhejiang University, fortunate to be advised by <a href="https://person.zju.edu.cn/cfkuang">Prof.Cuifang Kuang</a>. Previously, I received my Bachelor's degree in Opto-Electronics Information Science and Engineering from Zhejiang University.</p><p>My research interests include computational imaging. Specifically I am working on phase retrieval and inverse algorithms.
 You can find my <a href="/assets/Wen-Cao-CV-Classic.pdf">CV</a> here.</p>
-<div class="links"><a class="cv" href="/assets/Wen-Cao-CV-Classic.pdf" target="_blank" rel="noopener">CV (PDF) ↗</a><a href="https://scholar.google.com/citations?user=c8RwRq8AAAAJ">Google Scholar ↗</a><a href="mailto:wenniecao2ty@gmail.com">Email ↗</a></div></div></main>
-<section id="papers"><div class="bar"><h2>Publications</h2><div><button aria-pressed="true">All (7)</button><button aria-pressed="false">First author (3)</button></div></div>
-<article data-first="0"><span class="year">2026</span><div><h3><a href="https://doi.org/10.1016/j.optlastec.2026.115569">Alternating projection phase retrieval algorithm initialized via compressive global optimization</a></h3><p>Bai, L., <strong>Cao, W.</strong>, Xu, Y., Kuang, C., &amp; Liu, X.</p><em>Optics &amp; Laser Technology, 203, 115569</em></div><a href="https://doi.org/10.1016/j.optlastec.2026.115569">DOI ↗</a></article>
-<article data-first="1"><span class="year">2025</span><div><h3><a href="https://doi.org/10.1016/j.optlastec.2025.112419">Tilt-corrected reflective ptychography based on automatic differentiation</a></h3><p><strong>Cao, W.</strong>, Bai, L., Tao, S., Tian, Z., Xu, Y., Kuang, C., &amp; Liu, X.</p><em>Optics &amp; Laser Technology, 185, 112419</em></div><a href="https://doi.org/10.1016/j.optlastec.2025.112419">DOI ↗</a></article>
-<article data-first="1"><span class="year">2025</span><div><h3><a href="https://doi.org/10.1016/j.optlaseng.2024.108636">Fast autofocusing strategy for phase retrieval based on statistical gradient optimization</a></h3><p><strong>Cao, W.</strong>, Bai, L., Xu, Y., Kuang, C., &amp; Liu, X.</p><em>Optics and Lasers in Engineering, 184, 108636</em></div><a href="https://doi.org/10.1016/j.optlaseng.2024.108636">DOI ↗</a></article>
-<article data-first="0"><span class="year">2025</span><div><h3><a href="https://doi.org/10.3390/photonics12111066">Fresnel coherent diffraction imaging without wavefront priors</a></h3><p>Bai, L., <strong>Cao, W.</strong>, Xu, Y., Kuang, C., &amp; Liu, X.</p><em>Photonics, 12(11), 1066</em></div><a href="https://doi.org/10.3390/photonics12111066">DOI ↗</a></article>
-<article data-first="1"><span class="year">2024</span><div><h3><a href="https://doi.org/10.1016/j.optlastec.2024.110951">Optimal phase mask design for coherent modulation imaging by deep learning</a></h3><p><strong>Cao, W.</strong>, Bai, L., Tao, S., Tian, Z., Xu, Y., Kuang, C., &amp; Liu, X.</p><em>Optics &amp; Laser Technology, 176, 110951</em></div><a href="https://doi.org/10.1016/j.optlastec.2024.110951">DOI ↗</a></article>
-<article data-first="0"><span class="year">2024</span><div><h3><a href="https://doi.org/10.1063/5.0194876">Single-shot multi-wavelength coherent diffractive imaging based on sparse representation and modulation optimization</a></h3><p>Bai, L., <strong>Cao, W.</strong>, Tao, S., Tian, Z., Xu, Y., Kuang, C., &amp; Liu, X.</p><em>Applied Physics Letters, 124(18), 181112</em></div><a href="https://doi.org/10.1063/5.0194876">DOI ↗</a></article>
-<article data-first="0"><span class="year">2024</span><div><h3><a href="https://doi.org/10.1016/j.optlastec.2023.110119">Regularized deconvolution for structured illumination microscopy via accelerated linearized ADMM</a></h3><p>Xu, Y., Sun, Y., Wu, H., <strong>Cao, W.</strong>, Bai, L., Tao, S., et al.</p><em>Optics &amp; Laser Technology, 169, 110119</em></div><a href="https://doi.org/10.1016/j.optlastec.2023.110119">DOI ↗</a></article>
-</section><footer>Wen Cao · HKU<a href="#top">Back to top ↑</a></footer>
+<nav><a href="mailto:wenniecao2ty@gmail.com">Email</a> / <a href="https://scholar.google.com/citations?user=c8RwRq8AAAAJ">Google Scholar</a> / <a href="/assets/Wen-Cao-CV-Classic.pdf">CV (PDF)</a></nav></div></main>
+<section id="papers"><div class="bar"><h2>Publications</h2><div><button aria-pressed="true">All (7)</button><button aria-pressed="false">First author (3)</button></div></div><article data-first="0"><button class="zoom" data-full="/images/paper-figures/cgia-fig1.jpg" title="Enlarge figure" aria-haspopup="dialog"><img src="/images/paper-figures/cgia-small.jpg" alt="Fig. 1 · CGIA workflow"></button><div><h3><a href="https://doi.org/10.1016/j.optlastec.2026.115569">Alternating projection phase retrieval algorithm initialized via compressive global optimization</a></h3><p>Ling Bai, <strong>Wen Cao</strong>, Yueshu Xu, Cuifang Kuang, Xu Liu</p><em>Optics &amp; Laser Technology, 2026</em><a href="https://doi.org/10.1016/j.optlastec.2026.115569">DOI</a></div></article>
+<article data-first="1"><button class="zoom" data-full="/images/paper-figures/reflective-fig2.png" title="Enlarge figure" aria-haspopup="dialog"><img src="/images/paper-figures/reflective-fig2-small.jpg" alt="Fig. 2 · Tilted diffraction geometry and tilt correction framework"></button><div><h3><a href="https://doi.org/10.1016/j.optlastec.2025.112419">Tilt-corrected reflective ptychography based on automatic differentiation</a></h3><p><strong>Wen Cao</strong>, Ling Bai, Siwei Tao, Zonghan Tian, Yueshu Xu, Cuifang Kuang, Xu Liu</p><em>Optics &amp; Laser Technology, 2025</em><a href="https://doi.org/10.1016/j.optlastec.2025.112419">DOI</a></div></article>
+<article data-first="1"><button class="zoom" data-full="/images/paper-figures/autofocus-fig5.png" title="Enlarge figure" aria-haspopup="dialog"><img src="/images/paper-figures/autofocus-small.jpg" alt="Fig. 5 · USAF 1951 reconstruction and convergence"></button><div><h3><a href="https://doi.org/10.1016/j.optlaseng.2024.108636">Fast autofocusing strategy for phase retrieval based on statistical gradient optimization</a></h3><p><strong>Wen Cao</strong>, Ling Bai, Yueshu Xu, Cuifang Kuang, Xu Liu</p><em>Optics and Lasers in Engineering, 2025</em><a href="https://doi.org/10.1016/j.optlaseng.2024.108636">DOI</a></div></article>
+<article data-first="0"><button class="zoom" data-full="/images/paper-figures/fresnel-fig5.jpg" title="Enlarge figure" aria-haspopup="dialog"><img src="/images/paper-figures/fresnel-small.jpg" alt="Fig. 5 · Fresnel diffraction setup"></button><div><h3><a href="https://doi.org/10.3390/photonics12111066">Fresnel coherent diffraction imaging without wavefront priors</a></h3><p>Ling Bai, <strong>Wen Cao</strong>, Yueshu Xu, Cuifang Kuang, Xu Liu</p><em>Photonics, 2025</em><a href="https://www.mdpi.com/2304-6732/12/11/1066">Full text</a> &nbsp; <a href="https://doi.org/10.3390/photonics12111066">DOI</a></div></article>
+<article data-first="1"><button class="zoom" data-full="/images/paper-figures/mask-fig2.png" title="Enlarge figure" aria-haspopup="dialog"><img src="/images/paper-figures/mask-small.jpg" alt="Fig. 2 · Phase mask optimization architecture"></button><div><h3><a href="https://doi.org/10.1016/j.optlastec.2024.110951">Optimal phase mask design for coherent modulation imaging by deep learning</a></h3><p><strong>Wen Cao</strong>, Ling Bai, Siwei Tao, Zonghan Tian, Yueshu Xu, Cuifang Kuang, Xu Liu</p><em>Optics &amp; Laser Technology, 2024</em><a href="https://doi.org/10.1016/j.optlastec.2024.110951">DOI</a></div></article>
+<article data-first="0"><button class="zoom" data-full="/images/paper-figures/multispectral-fig4.jpg" title="Enlarge figure" aria-haspopup="dialog"><img src="/images/paper-figures/multispectral-small.jpg" alt="Fig. 4 · Multi-wavelength experimental setup and results"></button><div><h3><a href="https://doi.org/10.1063/5.0194876">Single-shot multi-wavelength coherent diffractive imaging based on sparse representation and modulation optimization</a></h3><p>Ling Bai, <strong>Wen Cao</strong>, Siwei Tao, Zonghan Tian, Yueshu Xu, Cuifang Kuang, Xu Liu</p><em>Applied Physics Letters, 2024</em><a href="https://doi.org/10.1063/5.0194876">DOI</a></div></article>
+<article data-first="0"><button class="zoom" data-full="/images/paper-figures/sim-fig5.png" title="Enlarge figure" aria-haspopup="dialog"><img src="/images/paper-figures/sim-small.jpg" alt="Fig. 5 · Mitochondria imaged with structured illumination"></button><div><h3><a href="https://doi.org/10.1016/j.optlastec.2023.110119">Regularized deconvolution for structured illumination microscopy via accelerated linearized ADMM</a></h3><p>Yueshu Xu, Yile Sun, Hanmeng Wu, <strong>Wen Cao</strong>, Ling Bai, Siwei Tao, Zonghan Tian, Yudong Cui, Xiang Hao, Cuifang Kuang, Xu Liu</p><em>Optics &amp; Laser Technology, 2024</em><a href="https://doi.org/10.1016/j.optlastec.2023.110119">DOI</a></div></article>
+</section><aside><a href="#top">Back to top</a></aside>
+<dialog aria-labelledby="caption"><header><strong id="caption"></strong><button type="button">Close ×</button></header><img alt=""><a target="_blank" rel="noopener">Open full-size image</a></dialog>
 <script>
+const modal=document.querySelector('dialog'),full=modal.querySelector('img');
+for(const btn of document.querySelectorAll('.zoom')){
+ btn.onclick=()=>{
+   full.src=modal.querySelector('a').href=btn.dataset.full;
+   full.alt=document.querySelector('#caption').textContent=btn.querySelector('img').alt;
+   modal.showModal()
+ }
+}
+modal.querySelector('button').onclick=()=>modal.close()
+modal.onclick=e=>{if(e.target===modal)modal.close()}
+</script><script>
 const buttons=document.querySelectorAll(".bar button");
 buttons.forEach((b,i)=>b.onclick=()=>{
  buttons.forEach(x=>x.setAttribute("aria-pressed",String(x===b)));
